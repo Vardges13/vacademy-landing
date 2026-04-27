@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAcademy — ИИ-ассистенты для бизнеса</title>
+    <meta name="description" content="Персональный ИИ-ассистент, который заменяет команду. Работает в Telegram 24/7.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cursor follower -->
+    <div class="cursor-follower" id="cursorFollower"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-text">
+            <span class="preloader-letter" style="--delay: 0">V</span>
+            <span class="preloader-letter" style="--delay: 1">A</span>
+            <span class="preloader-letter" style="--delay: 2">c</span>
+            <span class="preloader-letter" style="--delay: 3">a</span>
+            <span class="preloader-letter" style="--delay: 4">d</span>
+            <span class="preloader-letter" style="--delay: 5">e</span>
+            <span class="preloader-letter" style="--delay: 6">m</span>
+            <span class="preloader-letter" style="--delay: 7">y</span>
+        </div>
+        <div class="preloader-line"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">
+            <span class="logo-v">V</span><span class="logo-academy">Academy</span>
+        </div>
+        <div class="nav-links">
+            <a href="#about" class="nav-link" data-hover="О нас">О нас</a>
+            <a href="#features" class="nav-link" data-hover="Возможности">Возможности</a>
+            <a href="#pricing" class="nav-link" data-hover="Тарифы">Тарифы</a>
+            <a href="#contact" class="nav-link" data-hover="Контакт">Контакт</a>
+        </div>
+        <div class="nav-cta">
+            <a href="#pricing" class="btn-nav">Начать</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-text" aria-hidden="true">
+            <span class="bg-text-line">VACADEMY</span>
+        </div>
+        <div class="hero-content">
+            <div class="hero-tag reveal">
+                <span class="tag-dot"></span>
+                ИИ-ассистенты нового поколения
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line reveal-text"><span>Ваш ИИ-ассистент</span></span>
+                <span class="title-line reveal-text" style="--delay: 0.2"><span>для <em class="gradient-text">бизнеса</em></span></span>
+            </h1>
+            <p class="hero-desc reveal" style="--delay: 0.4">
+                Персональный помощник, который закрывает задачи программиста, 
+                дизайнера, аналитика и коуча. Работает прямо в Telegram 24/7.
+            </p>
+            <div class="hero-cta reveal" style="--delay: 0.6">
+                <a href="#pricing" class="btn-primary magnetic">
+                    <span>Попробовать бесплатно</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#about" class="btn-secondary">Узнать больше</a>
+            </div>
+            <div class="hero-stats reveal" style="--delay: 0.8">
+                <div class="stat">
+                    <span class="stat-number" data-target="12">0</span>
+                    <span class="stat-suffix">ч</span>
+                    <span class="stat-label">бесплатный тест</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-target="24">0</span>
+                    <span class="stat-suffix">/7</span>
+                    <span class="stat-label">без выходных</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-target="1">0</span>
+                    <span class="stat-suffix"></span>
+                    <span class="stat-label">ассистент = команда</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-track">
+                <span class="marquee-item">✦ ИИ-агенты</span>
+                <span class="marquee-item">✦ Автоматизация</span>
+                <span class="marquee-item">✦ Контент</span>
+                <span class="marquee-item">✦ Аналитика</span>
+                <span class="marquee-item">✦ Дизайн</span>
+                <span class="marquee-item">✦ Стратегия</span>
+                <span class="marquee-item">✦ Telegram</span>
+                <span class="marquee-item">✦ 24/7</span>
+                <span class="marquee-item">✦ ИИ-агенты</span>
+                <span class="marquee-item">✦ Автоматизация</span>
+                <span class="marquee-item">✦ Контент</span>
+                <span class="marquee-item">✦ Аналитика</span>
+                <span class="marquee-item">✦ Дизайн</span>
+                <span class="marquee-item">✦ Стратегия</span>
+                <span class="marquee-item">✦ Telegram</span>
+                <span class="marquee-item">✦ 24/7</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal">Что мы делаем</span>
+                <h2 class="section-title reveal-text">
+                    <span>Комплексное внедрение</span>
+                </h2>
+                <h2 class="section-title reveal-text" style="--delay: 0.15">
+                    <span><em class="gradient-text">искусственного интеллекта</em></span>
+                </h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card reveal" style="--delay: 0">
+                    <div class="card-number">01</div>
+                    <h3 class="card-title">Индивидуальный ассистент</h3>
+                    <p class="card-desc">Разрабатываем агента, который знает историю вашей компании, цели и задачи. Не шаблон — а ваш личный помощник.</p>
+                    <div class="card-line"></div>
+                </div>
+                <div class="about-card reveal" style="--delay: 0.15">
+                    <div class="card-number">02</div>
+                    <h3 class="card-title">Обучение и поддержка</h3>
+                    <p class="card-desc">Еженедельные Zoom-встречи с разбором. Чат-комьюнити для предпринимателей. Уроки по настройке ассистента.</p>
+                    <div class="card-line"></div>
+                </div>
+                <div class="about-card reveal" style="--delay: 0.3">
+                    <div class="card-number">03</div>
+                    <h3 class="card-title">Внедрение под ключ</h3>
+                    <p class="card-desc">Создание собственных агентов на вашем сервере. Полная автономия. Обучение команды работе с ИИ.</p>
+                    <div class="card-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Whom -->
+    <section class="for-whom" id="for-whom">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal">Кому подходит</span>
+                <h2 class="section-title reveal-text">
+                    <span>Один помощник вместо</span>
+                </h2>
+                <h2 class="section-title reveal-text" style="--delay: 0.15">
+                    <span><em class="gradient-text">целой команды</em></span>
+                </h2>
+            </div>
+            <div class="whom-grid">
+                <div class="whom-card reveal" style="--delay: 0">
+                    <div class="whom-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M15.5 4C15.5 5.933 13.933 7.5 12 7.5C10.067 7.5 8.5 5.933 8.5 4C8.5 2.067 10.067 0.5 12 0.5C13.933 0.5 15.5 2.067 15.5 4Z"/>
+                            <path d="M20 21C20 17.134 16.418 14 12 14C7.582 14 4 17.134 4 21"/>
+                            <path d="M16 5L22 2M22 2V8M22 2L16 5"/>
+                        </svg>
+                    </div>
+                    <h3>Блогеры и эксперты</h3>
+                    <p>Посты, сценарии, карусели, Reels в вашем стиле. Экономия 3-5 часов ежедневно.</p>
+                </div>
+                <div class="whom-card reveal" style="--delay: 0.1">
+                    <div class="whom-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <h3>Предприниматели</h3>
+                    <p>Финмодели, сметы, анализ рынка, проверка цен. За минуты, не за дни.</p>
+                </div>
+                <div class="whom-card reveal" style="--delay: 0.2">
+                    <div class="whom-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21H16M12 17V21"/>
+                            <path d="M7 8L10 11L7 14"/>
+                            <path d="M13 14H17"/>
+                        </svg>
+                    </div>
+                    <h3>Руководители</h3>
+                    <p>Отчёты, аналитика, планирование, стратегия. Рутина уходит — фокус на росте.</p>
+                </div>
+                <div class="whom-card reveal" style="--delay: 0.3">
+                    <div class="whom-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 21H21M5 21V7L12 3L19 7V21M9 21V15H15V21"/>
+                            <path d="M9 9H9.01M15 9H15.01"/>
+                        </svg>
+                    </div>
+                    <h3>Малый и средний бизнес</h3>
+                    <p>Программист, дизайнер, аналитик, коуч. Один ассистент на все задачи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Comparison -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal">Возможности</span>
+                <h2 class="section-title reveal-text">
+                    <span>Что отличает нас</span>
+                </h2>
+                <h2 class="section-title reveal-text" style="--delay: 0.15">
+                    <span>от <em class="gradient-text">ChatGPT</em></span>
+                </h2>
+            </div>
+            <div class="comparison-table reveal">
+                <div class="table-header">
+                    <div class="table-col"></div>
+                    <div class="table-col table-col-chatgpt">ChatGPT</div>
+                    <div class="table-col table-col-us">Наш ассистент</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col table-col-label">Память</div>
+                    <div class="table-col">Забывает контекст</div>
+                    <div class="table-col table-col-highlight">Помнит всё о вас</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col table-col-label">Настройка</div>
+                    <div class="table-col">Одинаковый для всех</div>
+                    <div class="table-col table-col-highlight">Знает ваш бизнес</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col table-col-label">Где работает</div>
+                    <div class="table-col">Браузер / приложение</div>
+                    <div class="table-col table-col-highlight">Telegram, WhatsApp</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col table-col-label">Обучение</div>
+                    <div class="table-col">Нет</div>
+                    <div class="table-col table-col-highlight">Zoom + комьюнити</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col table-col-label">Действия</div>
+                    <div class="table-col">Только текст</div>
+                    <div class="table-col table-col-highlight">Файлы, картинки, видео</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col table-col-label">Обучаемость</div>
+                    <div class="table-col">Каждый раз с нуля</div>
+                    <div class="table-col table-col-highlight">Учится и запоминает</div>
+                </div>
+            </div>
+
+            <!-- Capabilities Grid -->
+            <div class="capabilities-grid">
+                <div class="cap-item reveal" style="--delay: 0">
+                    <span class="cap-emoji">📊</span>
+                    <span class="cap-text">Финмодели</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.05">
+                    <span class="cap-emoji">🎬</span>
+                    <span class="cap-text">Видео</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.1">
+                    <span class="cap-emoji">📁</span>
+                    <span class="cap-text">Контент</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.15">
+                    <span class="cap-emoji">🖼</span>
+                    <span class="cap-text">Картинки</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.2">
+                    <span class="cap-emoji">🌐</span>
+                    <span class="cap-text">Сайты</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.25">
+                    <span class="cap-emoji">🔍</span>
+                    <span class="cap-text">Аналитика</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.3">
+                    <span class="cap-emoji">📄</span>
+                    <span class="cap-text">Документы</span>
+                </div>
+                <div class="cap-item reveal" style="--delay: 0.35">
+                    <span class="cap-emoji">📱</span>
+                    <span class="cap-text">Приложения</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal">Тарифы</span>
+                <h2 class="section-title reveal-text">
+                    <span>Всё включено</span>
+                </h2>
+                <h2 class="section-title reveal-text" style="--delay: 0.15">
+                    <span>в <em class="gradient-text">подписку</em></span>
+                </h2>
+            </div>
+
+            <!-- What's included list -->
+            <div class="included-list reveal">
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Персональный ИИ-ассистент для вашего бизнеса
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Работа с текстом, расчётами, документами
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Генерация изображений и презентаций
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Генерация видео и визуального контента
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Создание приложений, сайтов и автоматизаций
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Анализ конкурентов и рынка
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Еженедельное обучение по Zoom
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Чат-комьюнити с уроками
+                </div>
+                <div class="included-item">
+                    <span class="included-check">✦</span>
+                    Поддержка и консультации 24/7
+                </div>
+            </div>
+
+            <!-- Pricing cards -->
+            <div class="pricing-grid">
+                <div class="pricing-card reveal" style="--delay: 0">
+                    <div class="pricing-badge">Тест-драйв</div>
+                    <div class="pricing-price">
+                        <span class="price-amount">12 ч</span>
+                        <span class="price-period">бесплатно</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Полный доступ к ассистенту</li>
+                        <li>Все возможности на 12 часов</li>
+                        <li>Без обязательств</li>
+                    </ul>
+                    <a href="https://t.me/vardges" class="btn-primary pricing-btn" target="_blank">
+                        Начать бесплатно
+                    </a>
+                </div>
+                <div class="pricing-card pricing-card-featured reveal" style="--delay: 0.15">
+                    <div class="pricing-badge featured-badge">Популярный</div>
+                    <div class="pricing-price">
+                        <span class="price-amount">25 000 ₽</span>
+                        <span class="price-period">в месяц</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Персональный ИИ-ассистент</li>
+                        <li>Еженедельные Zoom-встречи</li>
+                        <li>Чат-комьюнити</li>
+                        <li>Все функции без ограничений</li>
+                    </ul>
+                    <a href="https://t.me/vardges" class="btn-primary pricing-btn" target="_blank">
+                        Выбрать тариф
+                    </a>
+                </div>
+                <div class="pricing-card reveal" style="--delay: 0.3">
+                    <div class="pricing-badge">Максимум</div>
+                    <div class="pricing-price">
+                        <span class="price-amount">35 000 ₽</span>
+                        <span class="price-period">в месяц</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Всё из «Старт»</li>
+                        <li>Настройка инструментов через Zoom</li>
+                        <li>Подключение почты и сервисов</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                    <a href="https://t.me/vardges" class="btn-primary pricing-btn" target="_blank">
+                        Выбрать тариф
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">
+                    Готовы начать?
+                </h2>
+                <p class="cta-desc">
+                    Этот сайт создал мой ИИ-ассистент. Представьте, что он может сделать для вашего бизнеса.
+                </p>
+                <a href="https://t.me/vardges" class="btn-primary btn-large magnetic" target="_blank">
+                    <span>Написать в Telegram</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-v">V</span><span class="logo-academy">Academy</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://t.me/vardges" target="_blank">Telegram</a>
+                    <a href="https://instagram.com/vardges" target="_blank">Instagram</a>
+                </div>
+                <div class="footer-copy">
+                    © 2026 VAcademy. Все права защищены.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth scroll + animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
